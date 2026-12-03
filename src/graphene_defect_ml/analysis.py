@@ -217,7 +217,7 @@ def load_displacement(dump_path, column='c_zdisp[3]', md_timestep_fs=1.0):
     
     if len(diffs) != 1:
         raise ValueError(f"non-uniform frame spacing in {dump_path}: {diffs}")
-    dt = diffs[0] * md_timestep_fs * 1e-5
+    dt = diffs[0] * md_timestep_fs * 1e-15
     
     z = np.empty((len(frames), n))    
     for k, f in enumerate(frames):
